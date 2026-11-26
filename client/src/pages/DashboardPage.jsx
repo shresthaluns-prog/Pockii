@@ -160,7 +160,7 @@ function DashboardPage({ userId }) {
   const errors = form.formState.errors;
 
   return (
-    <div className="space-y-7">
+    <div className="dashboard-page space-y-7">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">Your money, in focus</p>
@@ -172,7 +172,6 @@ function DashboardPage({ userId }) {
       </header>
 
       {reportQuery.isError && <Notice>{reportQuery.error.message}</Notice>}
-      <DashboardBudgetAlerts categories={categoriesQuery.data ?? []} />
       {reportQuery.isPending ? (
         <Panel><LoadingState label="Loading dashboard analytics…" /></Panel>
       ) : reportQuery.isSuccess ? (
@@ -181,6 +180,8 @@ function DashboardPage({ userId }) {
             <SummaryCard className="summary-card--tall" label="Income" value={formatMoney(summary.incomeMinor, selectedCurrency)} detail={`${incomeCount} income transactions`} tone="emerald" />
             <SummaryCard className="summary-card--tall" label="Expenses" value={formatMoney(summary.expensesMinor, selectedCurrency)} detail={`${expenseCount} expense transactions`} tone="red" />
           </section>
+
+          <DashboardBudgetAlerts categories={categoriesQuery.data ?? []} />
 
           {userId && <SavingsBalanceCard currency={selectedCurrency} userId={userId} />}
 
